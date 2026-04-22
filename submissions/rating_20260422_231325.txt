@@ -1,0 +1,13 @@
+Date Rating Summary
+===================
+Timestamp: 2026-04-22T23:13:25.945082
+Rating: 1/10
+Feedback: asda
+
+
+JSON Data:
+{
+    "timestamp": "2026-04-22T23:13:25.945082",
+    "rating": 1,
+    "feedback": "asda"
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate the Date 🎀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="hello-kitty-bg"></div>
+    <div class="container">
+        <header>
+            <h1>Rate the Date</h1>
+            <p class="subtitle">Help me get better at ts so we can have more fun.</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/">
+            <div class="form-group row">
+                <label for="rating">Miss Non Chalant, can you please rate this date for future.</label>
+                <div class="slider-container">
+                    <span class="emoji">😐</span>
+                    <input type="range" id="rating" name="rating" min="1" max="10" value="5" oninput="ratingValue.value = this.value">
+                    <span class="emoji">😍</span>
+                </div>
+                <div class="rating-display">
+                    Score: <output id="ratingValue">5</output> / 10
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="feedback">Give your valuable feedback miss ananya</label>
+                <textarea id="feedback" name="feedback" rows="4" placeholder="Spill the tea..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send it to my autistic ass.</button>
+        </form>
+    </div>
+</body>
+</html>
